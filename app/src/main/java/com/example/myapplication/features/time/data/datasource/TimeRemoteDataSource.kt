@@ -5,19 +5,11 @@ import kotlinx.coroutines.delay
 
 class TimeRemoteDataSource {
     companion object {
-        // La hora del servidor se calcula UNA SOLA VEZ cuando se crea la primera instancia
-        // Después de eso, siempre devuelve la misma hora base
+
         private var serverBaseTime: Long? = null
         private var serverBaseElapsedRealtime: Long? = null
     }
 
-    /**
-     * Simula obtener la hora del servidor.
-     * El servidor tiene su propia hora que NO cambia cuando cambias la hora del dispositivo.
-     *
-     * La primera vez que se llama, "sincroniza" con el servidor.
-     * Las siguientes veces, devuelve la hora del servidor calculada a partir de su tiempo base.
-     */
     suspend fun getServerTime(): Result<Long> {
         return try {
             delay(500)
@@ -37,9 +29,7 @@ class TimeRemoteDataSource {
         }
     }
 
-    /**
-     * Resetea el servidor (útil para testing o cuando se reinicia el dispositivo)
-     */
+
     fun resetServer() {
         Log.d("TimeRemoteDataSource", "Reseteando servidor")
         serverBaseTime = null
